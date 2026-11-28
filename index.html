@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 随机策略生成器 · 纯网页版</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #f0f6fc 0%, #dcebf8 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 40, 70, 0.3), 0 0 0 1px rgba(130, 170, 210, 0.2);
+            padding: 32px 28px;
+            max-width: 860px;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            color: #0b2b4b;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            background: #1e7f9f;
+            color: white;
+            font-size: 1.2rem;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .sub {
+            color: #2c6285;
+            font-size: 0.98rem;
+            margin-bottom: 28px;
+            border-left: 4px solid #3aa0d0;
+            padding-left: 16px;
+            background: #e6f2fc;
+            border-radius: 0 40px 40px 0;
+            line-height: 1.4;
+            padding: 12px 18px;
+        }
+        .strategy-count {
+            display: inline-block;
+            background: #1e7f9f;
+            color: white;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .settings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+        }
+        .field {
+            flex: 1 1 180px;
+            min-width: 140px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            color: #0d3a5c;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        label i {
+            font-style: normal;
+            font-size: 1.15rem;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 60px;
+            box-shadow: 0 2px 6px rgba(0, 20, 40, 0.08), 0 0 0 1px #c0d6e8;
+            padding: 3px 6px 3px 16px;
+            transition: 0.15s;
+        }
+        .input-group:focus-within {
+            box-shadow: 0 0 0 3px rgba(58, 160, 208, 0.35), 0 2px 6px rgba(0, 20, 40, 0.1);
+            border-color: #3aa0d0;
+        }
+        .input-group input {
+            border: none;
+            background: transparent;
+            font-size: 1.1rem;
+            font-weight: 500;
+            width: 100%;
+            padding: 10px 0;
+            color: #0c2e4b;
+            outline: none;
+            min-width: 0;
+        }
+        .input-group input[type="number"]::-webkit-outer-spin-button,
+        .input-group input[type="number"]::-webkit-inner-spin-button {
+            opacity: 1;
+            height: 22px;
+        }
+        .input-group .unit {
+            font-size: 0.9rem;
+            color: #607d8b;
+            margin-right: 8px;
+            font-weight: 500;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 10px 18px;
+            box-shadow: 0 2px 6px rgba(0, 20, 40, 0.08), 0 0 0 1px #c0d6e8;
+            cursor: pointer;
+            user-select: none;
+            font-weight: 500;
+            color: #1a5273;
+            transition: 0.15s;
+            height: 52px;
+        }
+        .checkbox-group:hover {
+            background: #f5faff;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1e7f9f;
+            cursor: pointer;
+            margin: 0;
+        }
+        .row-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            background: white;
+            border: 1.5px solid #b8d0e6;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-weight: 600;
+            color: #1a5273;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.15s;
+            flex: 1 1 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            white-space: nowrap;
+        }
+        .btn:hover {
+            background: #e1effa;
+            border-color: #5fa3d1;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 12px -6px rgba(0, 70, 120, 0.2);
+        }
+        .btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary {
+            background: #1e7f9f;
+            border-color: #1e7f9f;
+            color: white;
+            font-size: 1.15rem;
+            padding: 16px 24px;
+            box-shadow: 0 10px 18px -8px #1e7f9f80;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary:hover {
+            background: #186a85;
+            border-color: #186a85;
+            color: white;
+        }
+        .result-area {
+            background: #ffffffd9;
+            border-radius: 30px;
+            padding: 26px 22px;
+            margin-top: 20px;
+            border: 1px solid #c8dff0;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02), 0 6px 12px -8px rgba(0, 40, 70, 0.2);
+        }
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .result-header h2 {
+            font-size: 1.3rem;
+            margin: 0;
+            color: #0a314a;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .count-badge {
+            background: #d2e8fa;
+            border-radius: 60px;
+            padding: 4px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a5273;
+        }
+        .strategies-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 12px;
+            min-height: 70px;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .strategy-chip {
+            background: #eaf3fc;
+            border-radius: 30px;
+            padding: 10px 22px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0b3b5a;
+            box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.1), 0 0 0 1.5px white, 0 0 0 2.5px #b0d0ec;
+            transition: 0.1s;
+            letter-spacing: 0.3px;
+            line-height: 1.4;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            animation: pop 0.2s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .strategy-chip.empty-message {
+            background: #f2f7fd;
+            color: #6585a3;
+            font-size: 1rem;
+            font-weight: 400;
+            padding: 18px 24px;
+            box-shadow: none;
+            border: 2px dashed #b8cee2;
+            width: 100%;
+            text-align: center;
+            border-radius: 40px;
+            justify-content: center;
+            animation: none;
+        }
+        .strategy-chip .strategy-index {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #3d6d8f;
+            background: #d2e8fa;
+            border-radius: 20px;
+            padding: 2px 8px;
+            margin-right: 4px;
+        }
+        .footer-note {
+            font-size: 0.85rem;
+            color: #607d8b;
+            text-align: right;
+            margin-top: 18px;
+            border-top: 1px dashed #c1d8ec;
+            padding-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .footer-note span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .copy-btn {
+            background: none;
+            border: none;
+            color: #1e7f9f;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 60px;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .copy-btn:hover {
+            background: #d2e8fa;
+            color: #0a3a5a;
+        }
+        .error-msg {
+            color: #b13b3b;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-weight: 500;
+            display: none;
+        }
+        .pool-info {
+            font-size: 0.85rem;
+            color: #3d6d8f;
+            background: #e3f0fa;
+            padding: 8px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 600px) {
+            .card { padding: 22px 18px; }
+            h1 { font-size: 1.7rem; }
+            .field { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>
+        🎯 随机策略生成器
+        <span>纯网页版</span>
+    </h1>
+    <div class="sub">
+        ⚡ 用记事本保存为 .html 文件，双击即可运行 · 内置 <span class="strategy-count" id="totalStrategiesCount">0</span> 个策略 · 支持不重复抽取
+    </div>
+
+    <!-- 设置区域 -->
+    <div class="settings">
+        <!-- 抽取数量 -->
+        <div class="field">
+            <label><i>🔢</i> 抽取数量</label>
+            <div class="input-group">
+                <input type="number" id="countInput" value="1" min="1" max="100" step="1" placeholder="数量">
+                <span class="unit">个</span>
+            </div>
+        </div>
+        <!-- 不重复抽取 -->
+        <div class="field" style="flex: 1 1 140px;">
+            <label><i>🔀</i> 抽取模式</label>
+            <div class="checkbox-group" id="uniqueToggle">
+                <input type="checkbox" id="uniqueCheckbox" checked>
+                <span>不重复抽取</span>
+            </div>
+        </div>
+        <!-- 快捷按钮 -->
+        <div class="field" style="flex: 2 1 260px; display: flex; gap: 8px; align-items: flex-end;">
+            <button class="btn" id="pickOneBtn" title="随机抽取一个策略">🎲 随机一个</button>
+            <button class="btn" id="pickThreeBtn" title="随机抽取三个策略">🎯 随机三个</button>
+        </div>
+    </div>
+
+    <!-- 主按钮 -->
+    <button class="btn-primary btn" id="generateBtn" style="width: 100%;">
+        ✨ 生成随机策略 ✨
+    </button>
+
+    <!-- 错误提示 -->
+    <div id="errorMsg" class="error-msg"></div>
+
+    <!-- 结果展示区 -->
+    <div class="result-area">
+        <div class="result-header">
+            <h2>
+                📋 抽取结果
+                <span class="count-badge" id="countBadge">0 个</span>
+            </h2>
+            <button class="copy-btn" id="copyBtn" title="复制全部策略名称">📋 复制</button>
+        </div>
+        <div id="strategiesContainer" class="strategies-grid">
+            <!-- 动态显示策略，默认占位 -->
+            <div class="strategy-chip empty-message">点击「生成随机策略」开始</div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <span>✅ 策略池共 <strong id="poolCountFooter">0</strong> 个策略</span>
+        <span>🔁 每次点击重新生成</span>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- 策略数据 (完整原始列表) ----------
+        const ALL_STRATEGIES = [
+            "阿米娅", "歌利亚", "大帝", "卡莱莎", "伊奥莱塔·罗素", "嘉维尔", "天空盒", "风丸", "妮芙", "夕",
+            "但书", "大嘴莫布", "杰西卡", "华法琳", "桑葚", "奥达", "陈", "老鲤", "芬", "Touch",
+            "森蚺", "寻宝人", "缪尔赛思", "Misery", "“变形者集群”", "小贾斯汀", "铃兰", "苏苏洛", "昆图斯", "信仰搅拌机",
+            "“追随者们”", "坎诺特", "鸭爵", "琳琅诗怀雅", "巫恋", "三船光平", "雅拉", "渡桥", "Mechanist", "布丁",
+            "拜松", "Pith", "坚雷", "复奏", "望", "杜遥夜", "娜仁图亚", "佩佩", "洛洛", "哈洛德",
+            "歌蕾蒂娅", "克莱门莎", "焰尾", "玛恩纳", "耶拉", "休露丝", "裁度", "贾维", "车尔尼", "怒潮凛冬",
+            "引星棘刺"
+        ];
+
+        // 去除首尾空格，保持原样
+        const STRATEGIES = ALL_STRATEGIES.map(s => s.trim()).filter(s => s.length > 0);
+
+        // ---------- DOM 元素 ----------
+        const countInput = document.getElementById('countInput');
+        const uniqueCheckbox = document.getElementById('uniqueCheckbox');
+        const uniqueToggle = document.getElementById('uniqueToggle');
+        const generateBtn = document.getElementById('generateBtn');
+        const pickOneBtn = document.getElementById('pickOneBtn');
+        const pickThreeBtn = document.getElementById('pickThreeBtn');
+        const strategiesContainer = document.getElementById('strategiesContainer');
+        const countBadge = document.getElementById('countBadge');
+        const errorMsg = document.getElementById('errorMsg');
+        const copyBtn = document.getElementById('copyBtn');
+        const totalStrategiesCount = document.getElementById('totalStrategiesCount');
+        const poolCountFooter = document.getElementById('poolCountFooter');
+
+        // 显示策略总数
+        const totalCount = STRATEGIES.length;
+        totalStrategiesCount.textContent = totalCount;
+        poolCountFooter.textContent = totalCount;
+
+        // ---------- 工具函数 ----------
+        function showError(message, duration = 3000) {
+            errorMsg.textContent = message;
+            errorMsg.style.display = 'block';
+            if (window.errorTimeout) clearTimeout(window.errorTimeout);
+            window.errorTimeout = setTimeout(() => {
+                errorMsg.style.display = 'none';
+            }, duration);
+        }
+
+        function clearError() {
+            errorMsg.style.display = 'none';
+            if (window.errorTimeout) {
+                clearTimeout(window.errorTimeout);
+                window.errorTimeout = null;
+            }
+        }
+
+        // 验证数量
+        function getValidatedCount() {
+            let count = parseInt(countInput.value, 10);
+            if (isNaN(count) || count < 1) count = 1;
+            if (count > STRATEGIES.length) {
+                count = STRATEGIES.length;
+                showError(`⚠️ 最多只能抽取 ${STRATEGIES.length} 个策略（策略池总数）`, 2500);
+            }
+            if (count > 100) {
+                count = 100;
+                showError('⚠️ 单次最多抽取 100 个', 2500);
+            }
+            countInput.value = count;
+            return count;
+        }
+
+        // 从数组中随机选取 n 个不重复的元素 (Fisher-Yates 部分洗牌)
+        function pickUnique(arr, n) {
+            const shuffled = [...arr];
+            const len = shuffled.length;
+            const take = Math.min(n, len);
+            for (let i = 0; i < take; i++) {
+                const j = i + Math.floor(Math.random() * (len - i));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled.slice(0, take);
+        }
+
+        // 从数组中随机选取 n 个元素 (可重复)
+        function pickWithReplacement(arr, n) {
+            const result = [];
+            for (let i = 0; i < n; i++) {
+                const randomIndex = Math.floor(Math.random() * arr.length);
+                result.push(arr[randomIndex]);
+            }
+            return result;
+        }
+
+        // 核心生成函数
+        function generateStrategies() {
+            clearError();
+            const count = getValidatedCount();
+            const unique = uniqueCheckbox.checked;
+            let picked;
+
+            if (unique) {
+                if (count > STRATEGIES.length) {
+                    showError(`⚠️ 不重复抽取最多只能选 ${STRATEGIES.length} 个`, 2500);
+                    return;
+                }
+                picked = pickUnique(STRATEGIES, count);
+            } else {
+                picked = pickWithReplacement(STRATEGIES, count);
+            }
+
+            renderStrategies(picked);
+        }
+
+        // 渲染结果
+        function renderStrategies(strategies) {
+            if (!strategies || strategies.length === 0) {
+                strategiesContainer.innerHTML = `<div class="strategy-chip empty-message">暂无结果，请点击生成</div>`;
+                countBadge.textContent = `0 个`;
+                return;
+            }
+
+            const fragment = document.createDocumentFragment();
+            strategies.forEach((name, index) => {
+                const chip = document.createElement('div');
+                chip.className = 'strategy-chip';
+                // 显示序号 + 名称，更清晰
+                chip.innerHTML = `<span class="strategy-index">${index + 1}</span> ${name}`;
+                fragment.appendChild(chip);
+            });
+            strategiesContainer.innerHTML = '';
+            strategiesContainer.appendChild(fragment);
+            countBadge.textContent = `${strategies.length} 个`;
+        }
+
+        // 复制结果
+        function copyResults() {
+            const chips = strategiesContainer.querySelectorAll('.strategy-chip:not(.empty-message)');
+            if (chips.length === 0) {
+                showError('没有可复制的策略，请先生成', 2000);
+                return;
+            }
+            // 提取纯名称，去掉序号
+            const names = Array.from(chips).map(chip => {
+                const indexSpan = chip.querySelector('.strategy-index');
+                if (indexSpan) {
+                    // 名称是去掉序号后的文本
+                    const clone = chip.cloneNode(true);
+                    const idx = clone.querySelector('.strategy-index');
+                    if (idx) idx.remove();
+                    return clone.textContent.trim();
+                }
+                return chip.textContent.trim();
+            });
+            const textToCopy = names.join('\n');
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ 已复制!';
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                }, 1500);
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = textToCopy;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                copyBtn.textContent = '✅ 已复制!';
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 复制';
+                }, 1500);
+            });
+        }
+
+        // 快捷抽取一个
+        function pickOne() {
+            countInput.value = 1;
+            uniqueCheckbox.checked = true; // 不重复模式下抽1个都行
+            generateStrategies();
+        }
+
+        // 快捷抽取三个
+        function pickThree() {
+            const maxCount = Math.min(3, STRATEGIES.length);
+            countInput.value = maxCount;
+            if (STRATEGIES.length >= 3) {
+                uniqueCheckbox.checked = true;
+            } else {
+                uniqueCheckbox.checked = false;
+                showError('策略池不足3个，已切换为可重复抽取', 2000);
+            }
+            generateStrategies();
+        }
+
+        // ---------- 事件绑定 ----------
+        generateBtn.addEventListener('click', generateStrategies);
+        pickOneBtn.addEventListener('click', pickOne);
+        pickThreeBtn.addEventListener('click', pickThree);
+        copyBtn.addEventListener('click', copyResults);
+
+        // 数量输入范围修正
+        countInput.addEventListener('blur', () => {
+            let val = parseInt(countInput.value, 10);
+            if (isNaN(val) || val < 1) val = 1;
+            if (val > STRATEGIES.length) {
+                val = STRATEGIES.length;
+                showError(`⚠️ 最多只能抽取 ${STRATEGIES.length} 个策略`, 2000);
+            }
+            if (val > 100) {
+                val = 100;
+                showError('⚠️ 单次最多抽取 100 个', 2000);
+            }
+            countInput.value = val;
+        });
+
+        // 回车快捷生成
+        countInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                generateStrategies();
+            }
+        });
+
+        // 点击复选框区域也可以切换 (美化)
+        uniqueToggle.addEventListener('click', (e) => {
+            // 如果点击的是 label 或 checkbox 本身，浏览器会自动切换，无需额外操作
+            // 但是为了确保点击整个区域都切换，利用 label 的 for 属性更好，但这里我们用简单的处理
+            if (e.target.tagName !== 'INPUT') {
+                uniqueCheckbox.checked = !uniqueCheckbox.checked;
+            }
+        });
+
+        // 页面加载后自动生成一次 (1个)
+        window.addEventListener('DOMContentLoaded', () => {
+            // 初始抽取1个，让界面有内容
+            setTimeout(() => {
+                pickOne();
+            }, 50);
+        });
+
+        // 额外: 如果用户勾选了不重复但数量超过池子，自动提示
+        uniqueCheckbox.addEventListener('change', () => {
+            if (uniqueCheckbox.checked) {
+                const count = parseInt(countInput.value, 10);
+                if (count > STRATEGIES.length) {
+                    countInput.value = STRATEGIES.length;
+                    showError(`不重复模式下最多抽取 ${STRATEGIES.length} 个，已调整`, 2500);
+                }
+            }
+        });
+
+    })();
+</script>
+</body>
+</html>
