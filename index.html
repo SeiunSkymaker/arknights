@@ -171,10 +171,10 @@
             letter-spacing: 1px; background: rgba(199, 167, 82, 0.05);
         }
 
-        /* ================= 策略卡片 (带图版) ================= */
+        /* ================= 策略卡片 (优化显示) ================= */
         .strategies-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
             gap: 16px;
             min-height: 80px;
         }
@@ -210,10 +210,12 @@
             z-index: 2;
         }
 
+        /* 图片容器 */
         .strategy-img-container {
             width: 100%;
-            height: 140px;
-            background: #0d1114;
+            height: 160px; /* 高度适中 */
+            /* 增加一个渐变底色，防止透明背景图片看不清 */
+            background: radial-gradient(circle at center, #1a2228 0%, #0d1114 100%);
             border-bottom: 1px solid rgba(126, 181, 152, 0.2);
             position: relative;
             overflow: hidden;
@@ -225,15 +227,17 @@
         .strategy-img-container img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
+            /* 使用 contain 让整张图完整显示，不裁剪 */
+            object-fit: contain;
             transition: transform 0.3s ease, filter 0.3s ease;
-            filter: grayscale(40%) sepia(10%) hue-rotate(90deg) brightness(0.9);
+            /* 去掉扭曲颜色的滤镜，只保留非常轻微的灰度，保证清晰度 */
+            filter: grayscale(20%) brightness(1.05);
         }
 
         .strategy-card:hover .strategy-img-container img {
-            transform: scale(1.08);
-            filter: grayscale(0%) sepia(0%) hue-rotate(0deg) brightness(1);
+            transform: scale(1.05);
+            /* 鼠标悬浮时彻底恢复原色 */
+            filter: grayscale(0%) brightness(1.1);
         }
 
         .img-placeholder {
@@ -250,7 +254,7 @@
         }
 
         .strategy-name {
-            padding: 14px 16px;
+            padding: 12px 16px;
             color: #8dc7a4;
             font-weight: 700;
             font-size: 1.05rem;
@@ -273,6 +277,7 @@
             background: transparent;
         }
 
+        /* 复制按钮与底部 */
         .copy-btn {
             background: transparent; border: 1px solid rgba(126, 181, 152, 0.4);
             color: #8dc7a4; font-weight: 700; cursor: pointer; font-size: 0.85rem;
@@ -303,7 +308,7 @@
             h1 { font-size: 1.5rem; letter-spacing: 1px; }
             .field { flex: 1 1 100%; }
             .strategies-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .strategy-img-container { height: 110px; }
+            .strategy-img-container { height: 120px; }
             .strategy-name { font-size: 0.95rem; padding: 10px 8px; }
         }
     </style>
@@ -367,7 +372,6 @@
 
 <script>
     (function() {
-        // ================= 数据配置区 =================
         const STRATEGY_NAMES = [
             "阿米娅", "歌利亚", "大帝", "卡莱莎", "伊奥莱塔·罗素", "嘉维尔", "天空盒", "风丸", "妮芙", "夕",
             "但书", "大嘴莫布", "杰西卡", "华法琳", "桑葚", "奥达", "陈", "老鲤", "芬", "Touch",
@@ -386,7 +390,6 @@
             };
         });
 
-        // ---------- DOM 元素 ----------
         const countInput = document.getElementById('countInput');
         const uniqueCheckbox = document.getElementById('uniqueCheckbox');
         const uniqueToggle = document.getElementById('uniqueToggle');
@@ -404,7 +407,6 @@
         totalStrategiesCount.textContent = totalCount;
         poolCountFooter.textContent = totalCount;
 
-        // ---------- 工具函数 ----------
         function showError(message, duration = 3000) {
             errorMsg.textContent = `[ WARNING ] ${message}`;
             errorMsg.style.display = 'block';
@@ -488,7 +490,6 @@
                 const card = document.createElement('div');
                 card.className = 'strategy-card';
                 
-                // 【核心改动】遇到加载失败时，自动尝试进行 URL 编码
                 card.innerHTML = `
                     <span class="strategy-index">${(index + 1).toString().padStart(2, '0')}</span>
                     <div class="strategy-img-container">
@@ -555,7 +556,6 @@
             generateStrategies();
         }
 
-        // ---------- 事件绑定 ----------
         generateBtn.addEventListener('click', generateStrategies);
         pickOneBtn.addEventListener('click', pickOne);
         pickThreeBtn.addEventListener('click', pickThree);
