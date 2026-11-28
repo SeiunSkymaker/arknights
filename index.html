@@ -171,16 +171,20 @@
             letter-spacing: 1px; background: rgba(199, 167, 82, 0.05);
         }
 
-        /* ================= 🎯 策略卡片 (横向精致版) ================= */
+        /* ================= 🎯 策略卡片 (居中弹性布局版) ================= */
         .strategies-grid {
-            display: grid;
-            /* 卡片宽度自适应，最小 240px */
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            /* 居中对齐，消除只抽出一个时的单边黑边 */
+            justify-content: center; 
+            align-items: flex-start;
+            gap: 16px;
             min-height: 80px;
         }
 
         .strategy-card {
+            /* 宽度设为 280px，既不会太宽，也不会太窄 */
+            width: 280px; 
             /* 模仿游戏内深绿色渐变背景 */
             background: linear-gradient(90deg, #11302a 0%, #16251f 100%);
             border: 1px solid rgba(126, 181, 152, 0.2);
@@ -271,10 +275,9 @@
 
         /* 空状态 */
         .empty-message {
-            grid-column: 1 / -1;
+            width: 100%;
             border: 1px dashed rgba(126, 181, 152, 0.3);
             color: rgba(141, 199, 164, 0.4);
-            width: 100%;
             justify-content: center;
             padding: 40px;
             text-align: center;
@@ -315,7 +318,7 @@
             .card { padding: 24px 20px; }
             h1 { font-size: 1.5rem; letter-spacing: 1px; }
             .field { flex: 1 1 100%; }
-            .strategies-grid { grid-template-columns: 1fr; gap: 10px; }
+            .strategy-card { width: 100%; }
         }
     </style>
 </head>
@@ -378,8 +381,9 @@
 
 <script>
     (function() {
+        // 已在此处将“嘉维尔”修改为“百炼嘉维尔”
         const STRATEGY_NAMES = [
-            "阿米娅", "歌利亚", "大帝", "卡莱莎", "伊奥莱塔·罗素", "嘉维尔", "天空盒", "风丸", "妮芙", "夕",
+            "阿米娅", "歌利亚", "大帝", "卡莱莎", "伊奥莱塔·罗素", "百炼嘉维尔", "天空盒", "风丸", "妮芙", "夕",
             "但书", "大嘴莫布", "杰西卡", "华法琳", "桑葚", "奥达", "陈", "老鲤", "芬", "Touch",
             "森蚺", "寻宝人", "缪尔赛思", "Misery", "“变形者集群”", "小贾斯汀", "铃兰", "苏苏洛", "昆图斯", "信仰搅拌机",
             "“追随者们”", "坎诺特", "鸭爵", "琳琅诗怀雅", "巫恋", "三船光平", "雅拉", "渡桥", "Mechanist", "布丁",
