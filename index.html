@@ -3,246 +3,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RHODES ISLAND // 战术策略生成终端</title>
+    <title>RHODES ISLAND // 绝境模拟终端</title>
     <style>
-        /* ================= 基础与温和的 CRT 质感 ================= */
+        /* ================= 全局基础设定 ================= */
         * {
             box-sizing: border-box;
-            font-family: 'Courier New', 'Consolas', 'Noto Sans SC', monospace;
+            /* 使用偏向工业风格的字体 */
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
         }
 
         body {
-            background-color: #121619; 
+            /* 深邃的黑灰底色 */
+            background-color: #121417; 
+            /* 模拟游戏背景的暗纹网格 */
             background-image: 
-                repeating-linear-gradient(
-                    0deg,
-                    rgba(0, 0, 0, 0.1) 0px,
-                    rgba(0, 0, 0, 0.1) 1px,
-                    transparent 1px,
-                    transparent 4px
-                ),
-                radial-gradient(circle at 50% 30%, rgba(126, 181, 152, 0.05) 0%, transparent 70%);
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
             min-height: 100vh;
             margin: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
-            color: #7eb598;
+            color: #e0e0e0;
             overflow-x: hidden;
         }
 
+        /* 屏幕边缘暗角 */
         body::after {
             content: '';
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             pointer-events: none;
-            background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.4) 100%);
+            background: radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.7) 100%);
             z-index: 9999;
         }
 
+        /* ================= 主面板 ================= */
         .card {
-            background: rgba(20, 26, 30, 0.95);
-            border: 1px solid rgba(126, 181, 152, 0.3);
+            background: #191c1f;
+            /* 细微的边框和内阴影 */
+            border: 1px solid #33383d;
             border-radius: 0;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(126, 181, 152, 0.03);
-            padding: 40px 36px;
-            max-width: 900px;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.8), 
+                inset 0 0 20px rgba(0, 0, 0, 0.5);
+            padding: 30px 40px;
+            max-width: 950px;
             width: 100%;
             position: relative;
         }
 
+        /* 左上角和右下角的切角装饰 */
         .card::before,
         .card::after {
             content: '';
             position: absolute;
-            width: 24px; height: 24px;
-            border-color: #c7a752;
+            width: 15px; height: 15px;
+            border-color: #7b7f85; /* 灰银色 */
             border-style: solid;
-            opacity: 0.7;
         }
         .card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
         .card::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
-        /* ================= 排版与字体 ================= */
+        /* ================= 头部排版 ================= */
         h1 {
-            font-size: 1.8rem; font-weight: 700; margin: 0 0 12px 0;
-            color: #8dc7a4; letter-spacing: 3px; text-transform: uppercase;
-            text-shadow: 0 0 4px rgba(141, 199, 164, 0.2);
-            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+            font-size: 1.6rem; 
+            font-weight: 800; 
+            margin: 0 0 15px 0;
+            color: #ffffff; 
+            letter-spacing: 1px;
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            flex-wrap: wrap;
+        }
+
+        /* 模拟截图顶部的活动标签 */
+        h1::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background: #00f0a8; /* 荧光绿 */
+            margin-right: 5px;
         }
 
         h1 span {
-            background: #7eb598; color: #121619; font-size: 0.85rem;
-            padding: 4px 12px; font-weight: 700; letter-spacing: 1px;
+            background: #00f0a8; 
+            color: #111; 
+            font-size: 0.75rem;
+            padding: 2px 8px; 
+            font-weight: 800; 
+            letter-spacing: 2px;
+            transform: skewX(-10deg); /* 倾斜字体 */
         }
 
         .sub {
-            color: #9ebfaf; font-size: 0.9rem; border-left: 3px solid #c7a752;
-            padding: 12px 16px; background: rgba(126, 181, 152, 0.05);
-            margin-bottom: 32px; line-height: 1.5; letter-spacing: 1px;
+            color: #a0a5aa; 
+            font-size: 0.85rem; 
+            border-left: 3px solid #555;
+            padding: 10px 16px; 
+            background: #141618;
+            margin-bottom: 30px; 
+            line-height: 1.6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .strategy-count {
-            background: #c7a752; color: #121619; padding: 2px 10px;
-            font-weight: 700; font-size: 0.85rem; margin-left: 8px;
+            color: #00f0a8;
+            font-weight: 800;
+            font-size: 1rem;
         }
 
-        /* ================= 表单与控制区 ================= */
+        /* ================= 分类标签框 ================= */
+        .section-header {
+            background: #24282d;
+            padding: 8px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid #666;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1rem;
+            color: #e0e0e0;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* ================= 表单控制区 ================= */
         .settings {
-            display: flex; flex-wrap: wrap; gap: 24px;
-            justify-content: space-between; align-items: flex-end; margin-bottom: 28px;
+            display: flex; flex-wrap: wrap; gap: 20px;
+            justify-content: space-between; align-items: flex-end; margin-bottom: 24px;
         }
 
         .field { flex: 1 1 180px; min-width: 160px; }
 
         label {
-            display: block; color: #c7a752; font-weight: 600;
-            margin-bottom: 10px; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+            display: block; color: #a0a5aa; font-weight: 700;
+            margin-bottom: 8px; font-size: 0.85rem; letter-spacing: 1px;
         }
 
         .input-group {
-            display: flex; align-items: center; background: #0d1114;
-            border: 1px solid rgba(126, 181, 152, 0.4);
-            padding: 4px 8px 4px 16px; transition: all 0.2s;
+            display: flex; align-items: center; background: #0d1012;
+            border: 1px solid #3a4046;
+            padding: 2px 8px 2px 16px; transition: all 0.2s;
         }
 
         .input-group:focus-within {
-            border-color: #c7a752; box-shadow: 0 0 8px rgba(199, 167, 82, 0.15);
+            border-color: #00f0a8; 
+            box-shadow: 0 0 10px rgba(0, 240, 168, 0.2);
         }
 
         .input-group input {
-            border: none; background: transparent; font-size: 1.15rem;
-            font-weight: 700; width: 100%; padding: 10px 0; color: #8dc7a4;
+            border: none; background: transparent; font-size: 1.1rem;
+            font-weight: 700; width: 100%; padding: 10px 0; color: #fff;
             outline: none; font-family: inherit;
         }
 
-        .input-group input::placeholder { color: rgba(141, 199, 164, 0.3); font-weight: 400; }
-        .input-group .unit { font-size: 0.9rem; color: rgba(141, 199, 164, 0.5); margin-right: 8px; font-weight: 600; }
+        .input-group .unit { font-size: 0.8rem; color: #777; margin-right: 8px; font-weight: 700; }
 
         .checkbox-group {
-            display: flex; align-items: center; gap: 10px; background: #0d1114;
-            border: 1px solid rgba(126, 181, 152, 0.4); padding: 12px 16px;
-            cursor: pointer; user-select: none; font-weight: 600;
-            color: #8dc7a4; transition: 0.15s; height: 52px; letter-spacing: 1px;
+            display: flex; align-items: center; gap: 10px; background: #0d1012;
+            border: 1px solid #3a4046; padding: 12px 16px;
+            cursor: pointer; user-select: none; font-weight: 700;
+            color: #e0e0e0; transition: 0.15s; height: 52px; font-size: 0.9rem;
         }
 
-        .checkbox-group:hover { border-color: #c7a752; background: rgba(126, 181, 152, 0.08); }
-        .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: #7eb598; cursor: pointer; margin: 0; }
+        .checkbox-group:hover { border-color: #666; }
+        .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: #00f0a8; cursor: pointer; margin: 0; }
 
         /* ================= 按钮 ================= */
         .row-buttons { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 
         .btn {
-            background: transparent; border: 1px solid rgba(126, 181, 152, 0.6);
-            color: #8dc7a4; font-weight: 700; cursor: pointer; font-size: 0.95rem;
+            background: #2a2e33; border: 1px solid #4a5058;
+            color: #ccc; font-weight: 700; cursor: pointer; font-size: 0.9rem;
             transition: all 0.2s; flex: 1 1 auto; display: flex;
             align-items: center; justify-content: center; padding: 12px 20px;
-            letter-spacing: 1px; text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .btn:hover { background: rgba(126, 181, 152, 0.1); border-color: #c7a752; color: #c7a752; }
-        .btn:active { background: rgba(126, 181, 152, 0.15); }
+        .btn:hover { background: #353b42; color: #fff; border-color: #777; }
 
+        /* 🌟 核心高亮按钮：模仿截图右下角的“准备就绪” */
         .btn-primary {
-            background: #7eb598; border: 1px solid #7eb598; color: #121619;
-            font-size: 1.15rem; padding: 18px 24px; letter-spacing: 2px;
+            background: #00f0a8; 
+            border: none; 
+            color: #000;
+            font-size: 1.1rem; 
+            padding: 16px 24px; 
+            letter-spacing: 2px;
+            font-weight: 900;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%); /* 右下角切角 */
+            box-shadow: 0 0 20px rgba(0, 240, 168, 0.3);
+            transition: all 0.2s;
         }
 
-        .btn-primary:hover { background: #c7a752; border-color: #c7a752; color: #121619; }
+        .btn-primary:hover { 
+            background: #33ffbf; 
+            box-shadow: 0 0 30px rgba(0, 240, 168, 0.6);
+            transform: translateY(-1px);
+        }
+        .btn-primary:active { transform: translateY(1px); }
 
         /* ================= 结果展示区 ================= */
         .result-area {
-            background: rgba(13, 17, 20, 0.8); border: 1px solid rgba(126, 181, 152, 0.2);
-            padding: 24px; margin-top: 28px; position: relative;
+            background: #141618; 
+            border: 1px solid #2a2e33;
+            padding: 20px; margin-top: 20px;
         }
 
         .result-header {
             display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
-            border-bottom: 1px dashed rgba(126, 181, 152, 0.2); padding-bottom: 12px;
+            margin-bottom: 16px; flex-wrap: wrap; gap: 12px;
         }
 
-        .result-header h2 { font-size: 1.2rem; margin: 0; color: #8dc7a4; font-weight: 700; letter-spacing: 2px; }
+        .result-header h2 { font-size: 1.1rem; margin: 0; color: #fff; font-weight: 700; }
 
         .count-badge {
-            border: 1px solid rgba(199, 167, 82, 0.6); color: #c7a752;
-            padding: 2px 12px; font-size: 0.85rem; font-weight: 700;
-            letter-spacing: 1px; background: rgba(199, 167, 82, 0.05);
+            color: #00f0a8;
+            font-size: 0.9rem; font-weight: 800;
+            margin-left: 10px;
         }
 
-        /* ================= 策略卡片 (居中弹性布局版) ================= */
+        /* ================= 策略卡片 (贴合截图的六边形图标风) ================= */
         .strategies-grid {
             display: flex;
             flex-wrap: wrap;
-            /* 居中对齐，消除只抽出一个时的单边黑边 */
             justify-content: center; 
-            align-items: flex-start;
+            align-items: center;
             gap: 16px;
             min-height: 80px;
         }
 
         .strategy-card {
-            /* 宽度设为 280px，既不会太宽，也不会太窄 */
-            width: 280px; 
-            /* 模仿游戏内深绿色渐变背景 */
-            background: linear-gradient(90deg, #11302a 0%, #16251f 100%);
-            border: 1px solid rgba(126, 181, 152, 0.2);
+            width: 260px; 
+            background: #1e2226;
+            border: 1px solid #33383d;
             display: flex;
             align-items: center;
             position: relative;
             animation: fadeIn 0.3s ease-out;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-        }
-        
-        /* 左侧黄色小竖条装饰 */
-        .strategy-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; bottom: 0;
-            width: 3px;
-            background: #c7a752;
-            z-index: 2;
+            transition: all 0.2s;
         }
 
-        /* 序号挪到右上角 */
+        .strategy-card:hover {
+            border-color: #00f0a8;
+            box-shadow: 0 0 15px rgba(0, 240, 168, 0.15);
+        }
+
         .strategy-index {
             position: absolute;
-            top: 6px; right: 8px;
-            background: #c7a752;
-            color: #121619;
+            top: 0; right: 0;
+            background: rgba(0, 240, 168, 0.2);
+            color: #00f0a8;
             font-size: 0.65rem;
             font-weight: 900;
-            padding: 1px 5px;
+            padding: 2px 6px;
             z-index: 2;
-            opacity: 0.8;
         }
 
         /* 左侧小头像容器 */
         .strategy-img-container {
-            width: 60px;
-            height: 60px;
-            flex-shrink: 0; /* 防止头像被挤压 */
-            background: #0d1114;
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0; 
+            background: #000;
             position: relative;
             overflow: hidden;
-            border-right: 1px solid rgba(126, 181, 152, 0.1);
+            border-right: 1px solid #33383d;
+            margin: 6px; /* 留出边距更像图标 */
+            border-radius: 50%; /* 圆形头像，更贴近游戏的图标感 */
+            border: 1px solid #444;
         }
 
         .strategy-img-container img {
             width: 100%;
             height: 100%;
-            /* 小头像铺满显示 */
             object-fit: cover; 
             object-position: center 20%;
-            transition: transform 0.3s ease, filter 0.3s ease;
-            filter: grayscale(30%) brightness(0.9);
+            transition: transform 0.3s ease;
         }
 
         .strategy-card:hover .strategy-img-container img {
-            transform: scale(1.1);
-            filter: grayscale(0%) brightness(1.1);
+            transform: scale(1.15);
         }
 
         .img-placeholder {
@@ -251,62 +303,55 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: rgba(126, 181, 152, 0.3);
-            font-size: 0.6rem;
+            color: #555;
+            font-size: 0.55rem;
             font-weight: 700;
-            text-align: center;
-            background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(126, 181, 152, 0.05) 5px, rgba(126, 181, 152, 0.05) 10px);
+            background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.05) 5px, rgba(255,255,255,0.05) 10px);
         }
 
         /* 右侧文字容器 */
         .strategy-name {
-            padding: 10px 14px;
-            color: #e2efe9; /* 亮白色，突出显示 */
+            padding: 0 12px;
+            color: #fff; 
             font-weight: 700;
-            font-size: 1.05rem;
-            letter-spacing: 1px;
+            font-size: 1rem;
             flex: 1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            /* 给文字加一点黑色的影子，防止在绿色背景上看不清 */
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
         }
 
-        /* 空状态 */
         .empty-message {
             width: 100%;
-            border: 1px dashed rgba(126, 181, 152, 0.3);
-            color: rgba(141, 199, 164, 0.4);
+            color: #555;
             justify-content: center;
             padding: 40px;
             text-align: center;
             background: transparent;
+            border: none;
             box-shadow: none;
         }
-        .empty-message::before {
-            display: none;
-        }
+        .empty-message .strategy-img-container { display: none; }
 
-        /* 复制按钮与底部 */
+        /* 复制按钮 */
         .copy-btn {
-            background: transparent; border: 1px solid rgba(126, 181, 152, 0.4);
-            color: #8dc7a4; font-weight: 700; cursor: pointer; font-size: 0.85rem;
-            padding: 6px 16px; transition: all 0.15s; letter-spacing: 1px;
+            background: transparent; border: 1px solid #555;
+            color: #aaa; font-weight: 700; cursor: pointer; font-size: 0.8rem;
+            padding: 6px 16px; transition: all 0.15s;
         }
 
-        .copy-btn:hover { background: rgba(126, 181, 152, 0.1); border-color: #c7a752; color: #c7a752; }
+        .copy-btn:hover { border-color: #fff; color: #fff; }
 
         .footer-note {
-            color: rgba(141, 199, 164, 0.4); font-size: 0.8rem; margin-top: 24px;
+            color: #555; font-size: 0.75rem; margin-top: 24px;
             display: flex; justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 10px; letter-spacing: 1px;
+            flex-wrap: wrap; gap: 10px;
         }
 
         .error-msg {
-            color: #d86c6c; font-size: 0.9rem; margin-top: 12px; font-weight: 700;
-            display: none; letter-spacing: 1px; background: rgba(216, 108, 108, 0.1);
-            padding: 8px 12px; border-left: 3px solid #d86c6c;
+            color: #ff4d4f; font-size: 0.85rem; margin-top: 12px; font-weight: 700;
+            display: none; background: rgba(255, 77, 79, 0.1);
+            padding: 8px 12px; border-left: 3px solid #ff4d4f;
         }
 
         @keyframes fadeIn {
@@ -315,56 +360,64 @@
         }
 
         @media (max-width: 600px) {
-            .card { padding: 24px 20px; }
-            h1 { font-size: 1.5rem; letter-spacing: 1px; }
+            .card { padding: 20px 16px; }
+            h1 { font-size: 1.3rem; }
             .field { flex: 1 1 100%; }
             .strategy-card { width: 100%; }
+            .sub { flex-direction: column; align-items: flex-start; gap: 8px; }
         }
     </style>
 </head>
 <body>
 <div class="card">
     <h1>
-        // 战术策略生成终端
+        战术策略终端
         <span>SYS.ONLINE</span>
     </h1>
+    
     <div class="sub">
-        [ 系统提示 ] 访问权限已确认。正在接入罗德岛战术数据库...<br>
-        [ 参数设定 ] 当前可用的作战策略总计：<span class="strategy-count" id="totalStrategiesCount">0</span> 条。
+        <span>正在接入罗德岛战术数据库...</span>
+        <span>可用策略: <span class="strategy-count" id="totalStrategiesCount">0</span> 条</span>
+    </div>
+
+    <!-- 模仿游戏内的分类标签 -->
+    <div class="section-header">
+        <h2>核心参数设置</h2>
     </div>
 
     <div class="settings">
         <div class="field">
-            <label><i>▶</i> 抽取数量</label>
+            <label>▶ 抽取数量</label>
             <div class="input-group">
                 <input type="number" id="countInput" value="1" min="1" max="100" step="1" placeholder="数量">
                 <span class="unit">UNIT</span>
             </div>
         </div>
         <div class="field" style="flex: 1 1 140px;">
-            <label><i>▶</i> 抽取模式</label>
+            <label>▶ 抽取模式</label>
             <div class="checkbox-group" id="uniqueToggle">
                 <input type="checkbox" id="uniqueCheckbox" checked>
-                <span>NO DUPLICATES</span>
+                <span>不重复抽取</span>
             </div>
         </div>
         <div class="field" style="flex: 2 1 260px; display: flex; gap: 12px; align-items: flex-end;">
-            <button class="btn" id="pickOneBtn">// 单次抽取</button>
-            <button class="btn" id="pickThreeBtn">// 三次抽取</button>
+            <button class="btn" id="pickOneBtn">// 单次</button>
+            <button class="btn" id="pickThreeBtn">// 三次</button>
         </div>
     </div>
 
+    <!-- 准备就绪按钮 -->
     <button class="btn-primary btn" id="generateBtn" style="width: 100%;">
-        [ 开始抽取 ]
+        开始抽取
     </button>
 
     <div id="errorMsg" class="error-msg"></div>
 
+    <!-- 结果展示区 -->
     <div class="result-area">
         <div class="result-header">
             <h2>
-                > 抽取结果
-                <span class="count-badge" id="countBadge">0 条</span>
+                > 抽取结果 <span class="count-badge" id="countBadge">0 条</span>
             </h2>
             <button class="copy-btn" id="copyBtn">[ 导出结果 ]</button>
         </div>
@@ -381,7 +434,7 @@
 
 <script>
     (function() {
-        // 已在此处将“嘉维尔”修改为“百炼嘉维尔”
+        // 数据源（已包含百炼嘉维尔）
         const STRATEGY_NAMES = [
             "阿米娅", "歌利亚", "大帝", "卡莱莎", "伊奥莱塔·罗素", "百炼嘉维尔", "天空盒", "风丸", "妮芙", "夕",
             "但书", "大嘴莫布", "杰西卡", "华法琳", "桑葚", "奥达", "陈", "老鲤", "芬", "Touch",
@@ -543,7 +596,7 @@
                 document.body.removeChild(textarea);
                 copyBtn.textContent = '[ 导出成功 ]';
                 setTimeout(() => {
-                    copyBtn.textContent = '[ 导出数据 ]';
+                    copyBtn.textContent = '[ 导出结果 ]';
                 }, 1500);
             });
         }
