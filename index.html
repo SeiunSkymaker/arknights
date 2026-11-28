@@ -257,7 +257,7 @@
             min-height: 80px;
         }
 
-        /* ================= 📸 策略卡片 (完美还原截图背景) ================= */
+        /* ================= 📸 策略卡片 (去除滤镜版) ================= */
         .strategy-card {
             background: rgba(20, 25, 30, 0.8);
             border: 1px solid #3a444c;
@@ -276,7 +276,6 @@
             transform: translateY(-2px);
         }
 
-        /* 底部微光 */
         .strategy-card::after {
             content: '';
             position: absolute;
@@ -291,40 +290,35 @@
             z-index: 2; opacity: 0.7; text-shadow: 1px 1px 2px #000;
         }
 
-        /* 🎯 头像容器：加入了类似截图的网格纹理和暗绿色底光 */
+        /* 头像容器：保留深色和极微弱的扫描线背景 */
         .strategy-img-container {
             width: 100%; height: 75%; 
-            /* 深色偏绿的底色，加上细微的横向扫描线（模拟游戏内的战术屏幕） */
             background-color: #0d1412;
             background-image: 
-                linear-gradient(rgba(0, 240, 168, 0.05) 1px, transparent 1px),
-                radial-gradient(circle at center, rgba(0, 240, 168, 0.15) 0%, transparent 70%);
-            background-size: 100% 3px, 100% 100%; 
+                linear-gradient(rgba(0, 240, 168, 0.03) 1px, transparent 1px);
+            background-size: 100% 4px; 
             position: relative; 
             overflow: hidden;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            /* 内阴影让边缘融进背景 */
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: flex-end; /* 图片靠底对齐 */
+            justify-content: center;
         }
 
-        /* 去掉了原来的圆圈伪元素，什么都不加，让背景自然显露 */
-
+        /* 图片原色展现，去除所有色彩滤镜 */
         .strategy-img-container img {
             width: 100%; height: 100%;
-            /* 改用 contain 或者 center 让图像主体居中，不强行全屏铺满，边缘融进暗色 */
+            /* 保持原图比例并完整显示 */
             object-fit: contain; 
-            object-position: center bottom; /* 偏下对齐，让人像从底部升起 */
-            /* 调整滤镜：让头像透出一点点青光，更贴近截图的颜色 */
-            filter: brightness(0.85) contrast(1.2) sepia(20%) hue-rotate(100deg) saturate(1.5);
-            transition: transform 0.3s ease, filter 0.3s ease;
-            opacity: 0.9;
+            object-position: center bottom; 
+            /* 只有亮度的一点点变化，没有颜色扭曲 */
+            filter: none;
+            transition: transform 0.3s ease;
         }
 
-        /* 鼠标悬浮：头像变亮，恢复正常色彩，稍微放大 */
+        /* 鼠标悬浮：轻微放大，不改变颜色 */
         .strategy-card:hover .strategy-img-container img {
             transform: scale(1.05);
-            filter: brightness(1.1) contrast(1.1) sepia(0%) hue-rotate(0deg) saturate(1);
-            opacity: 1;
         }
 
         .img-placeholder {
