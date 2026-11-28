@@ -145,7 +145,6 @@
         .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: #00f0a8; cursor: pointer; margin: 0; }
 
         /* ================= 按钮 ================= */
-        /* 快捷按钮网格 */
         .row-buttons { 
             display: grid; 
             grid-template-columns: repeat(4, 1fr); 
@@ -154,7 +153,6 @@
             margin-bottom: 20px;
         }
 
-        /* 基础按钮样式 */
         .btn {
             position: relative;
             background: rgba(255, 255, 255, 0.03); 
@@ -172,7 +170,6 @@
             overflow: hidden;
         }
 
-        /* 快捷按钮的边框装饰 */
         .btn:not(.btn-primary)::before,
         .btn:not(.btn-primary)::after {
             content: '';
@@ -186,28 +183,24 @@
             pointer-events: none;
         }
 
-        /* 左侧括号 */
         .btn:not(.btn-primary)::before {
             left: 12px;
             border-right: none;
             border-radius: 4px 0 0 4px;
         }
 
-        /* 右侧括号 */
         .btn:not(.btn-primary)::after {
             right: 12px;
             border-left: none;
             border-radius: 0 4px 4px 0;
         }
 
-        /* 鼠标悬浮在快捷按钮上的效果 */
         .btn:not(.btn-primary):hover { 
             background: rgba(0, 240, 168, 0.08); 
             color: #00f0a8; 
             border-color: #00f0a8; 
         }
 
-        /* 悬浮时括号向外散开，颜色变绿 */
         .btn:not(.btn-primary):hover::before {
             left: 8px;
             border-color: #00f0a8;
@@ -217,7 +210,6 @@
             border-color: #00f0a8;
         }
 
-        /* 主按钮样式（开始抽取） */
         .btn-primary {
             background: #00f0a8; 
             border: none; 
@@ -234,7 +226,6 @@
         .btn-primary:hover { background: #33ffbf; box-shadow: 0 0 30px rgba(0, 240, 168, 0.6); transform: translateY(-1px); }
         .btn-primary:active { transform: translateY(1px); }
         
-        /* 抽卡滚动中禁用按钮 */
         .btn-primary:disabled {
             background: #1e2c2b;
             color: #44605b;
@@ -266,7 +257,7 @@
             min-height: 80px;
         }
 
-        /* ================= 策略卡片 ================= */
+        /* ================= 📸 策略卡片 (完美还原截图背景) ================= */
         .strategy-card {
             background: rgba(20, 25, 30, 0.8);
             border: 1px solid #3a444c;
@@ -285,6 +276,7 @@
             transform: translateY(-2px);
         }
 
+        /* 底部微光 */
         .strategy-card::after {
             content: '';
             position: absolute;
@@ -299,33 +291,40 @@
             z-index: 2; opacity: 0.7; text-shadow: 1px 1px 2px #000;
         }
 
+        /* 🎯 头像容器：加入了类似截图的网格纹理和暗绿色底光 */
         .strategy-img-container {
-            width: 100%; height: 75%; background: #090c0f;
-            position: relative; overflow: hidden;
+            width: 100%; height: 75%; 
+            /* 深色偏绿的底色，加上细微的横向扫描线（模拟游戏内的战术屏幕） */
+            background-color: #0d1412;
+            background-image: 
+                linear-gradient(rgba(0, 240, 168, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at center, rgba(0, 240, 168, 0.15) 0%, transparent 70%);
+            background-size: 100% 3px, 100% 100%; 
+            position: relative; 
+            overflow: hidden;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            /* 内阴影让边缘融进背景 */
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
         }
+
+        /* 去掉了原来的圆圈伪元素，什么都不加，让背景自然显露 */
 
         .strategy-img-container img {
             width: 100%; height: 100%;
-            object-fit: cover; object-position: center 15%;
-            filter: brightness(0.9) contrast(1.1);
+            /* 改用 contain 或者 center 让图像主体居中，不强行全屏铺满，边缘融进暗色 */
+            object-fit: contain; 
+            object-position: center bottom; /* 偏下对齐，让人像从底部升起 */
+            /* 调整滤镜：让头像透出一点点青光，更贴近截图的颜色 */
+            filter: brightness(0.85) contrast(1.2) sepia(20%) hue-rotate(100deg) saturate(1.5);
             transition: transform 0.3s ease, filter 0.3s ease;
-            opacity: 0.85; 
+            opacity: 0.9;
         }
 
+        /* 鼠标悬浮：头像变亮，恢复正常色彩，稍微放大 */
         .strategy-card:hover .strategy-img-container img {
-            transform: scale(1.08);
-            filter: brightness(1.1) contrast(1.1) drop-shadow(0 0 10px rgba(0, 240, 168, 0.3));
+            transform: scale(1.05);
+            filter: brightness(1.1) contrast(1.1) sepia(0%) hue-rotate(0deg) saturate(1);
             opacity: 1;
-        }
-
-        .strategy-img-container::before {
-            content: '';
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80%; height: 80%;
-            border: 1px dashed rgba(0, 240, 168, 0.15);
-            border-radius: 50%; z-index: 1; pointer-events: none;
         }
 
         .img-placeholder {
@@ -359,7 +358,6 @@
 
         .copy-btn:hover { border-color: #00f0a8; color: #00f0a8; }
 
-        /* ================= 底部信息 ================= */
         .footer-note {
             color: #555; font-size: 0.75rem; margin-top: 24px;
             display: flex; justify-content: space-between; align-items: center;
@@ -368,7 +366,7 @@
         }
 
         .footer-note strong {
-            color: #777; /* 稍微提亮一点作者名字 */
+            color: #777;
             font-weight: 700;
         }
 
@@ -435,7 +433,6 @@
 
     <div class="quick-label">▶ 快捷抽取</div>
 
-    <!-- 快捷按钮 -->
     <div class="row-buttons">
         <button class="btn" id="pickOneBtn">单次</button>
         <button class="btn" id="pickTwoBtn">两次</button>
@@ -461,7 +458,6 @@
         </div>
     </div>
 
-    <!-- 底部信息更新 -->
     <div class="footer-note">
         <span>© RHODES ISLAND TACTICAL SYSTEM</span>
         <span>Made by <strong>Gene</strong> with DeepSeek</span>
@@ -505,13 +501,9 @@
         const errorMsg = document.getElementById('errorMsg');
         const copyBtn = document.getElementById('copyBtn');
         const totalStrategiesCount = document.getElementById('totalStrategiesCount');
-        const poolCountFooter = document.getElementById('poolCountFooter');
-
+        
         const totalCount = STRATEGIES_DATA.length;
         totalStrategiesCount.textContent = totalCount;
-        // 注意：此处的 poolCountFooter 元素已从 HTML 移除，所以这行代码如果执行会报错
-        // 但由于之前的代码结构中它被包含了，如果控制台报错，删掉下面这行即可
-        if(poolCountFooter) poolCountFooter.textContent = totalCount;
 
         let isRolling = false;
         let rollTimer = null;
