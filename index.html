@@ -12,9 +12,7 @@
         }
 
         body {
-            /* 极暗的底色，带有一点点青色调 */
             background-color: #0a0e11; 
-            /* 模拟游戏界面的细微噪点和网格 */
             background-image: 
                 linear-gradient(rgba(0, 240, 168, 0.03) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(0, 240, 168, 0.03) 1px, transparent 1px);
@@ -29,7 +27,6 @@
             overflow-x: hidden;
         }
 
-        /* 屏幕边缘极暗的暗角 */
         body::after {
             content: '';
             position: fixed;
@@ -39,23 +36,19 @@
             z-index: 9999;
         }
 
-        /* ================= 主面板 (玻璃拟态) ================= */
+        /* ================= 主面板 ================= */
         .card {
-            /* 半透明深色背景，带毛玻璃效果 */
             background: rgba(18, 24, 28, 0.85);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(0, 240, 168, 0.15);
             border-radius: 0;
-            box-shadow: 
-                0 20px 50px rgba(0, 0, 0, 0.8),
-                inset 0 0 30px rgba(0, 240, 168, 0.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(0, 240, 168, 0.02);
             padding: 35px 40px;
             max-width: 1000px;
             width: 100%;
             position: relative;
         }
 
-        /* 左上角和右下角的切角装饰 */
         .card::before,
         .card::after {
             content: '';
@@ -70,75 +63,44 @@
 
         /* ================= 头部排版 ================= */
         h1 {
-            font-size: 1.6rem; 
-            font-weight: 800; 
-            margin: 0 0 15px 0;
-            color: #ffffff; 
-            letter-spacing: 2px;
-            display: flex; 
-            align-items: center; 
-            gap: 12px; 
-            flex-wrap: wrap;
+            font-size: 1.6rem; font-weight: 800; margin: 0 0 15px 0;
+            color: #ffffff; letter-spacing: 2px;
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
         }
 
-        /* 标题左侧的亮条 */
         h1::before {
             content: '';
             display: inline-block;
-            width: 6px;
-            height: 24px;
+            width: 6px; height: 24px;
             background: #00f0a8;
             box-shadow: 0 0 10px rgba(0, 240, 168, 0.5);
         }
 
         h1 span {
-            background: transparent; 
-            color: #00f0a8; 
-            font-size: 0.8rem;
-            padding: 2px 8px; 
-            font-weight: 800; 
-            letter-spacing: 2px;
-            border: 1px solid #00f0a8;
-            transform: skewX(-10deg);
+            background: transparent; color: #00f0a8; font-size: 0.8rem;
+            padding: 2px 8px; font-weight: 800; letter-spacing: 2px;
+            border: 1px solid #00f0a8; transform: skewX(-10deg);
         }
 
         .sub {
-            color: #88949d; 
-            font-size: 0.85rem; 
-            border-left: 3px solid #00f0a8;
-            padding: 10px 16px; 
-            background: rgba(0, 240, 168, 0.05);
-            margin-bottom: 30px; 
-            line-height: 1.6;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            color: #88949d; font-size: 0.85rem; border-left: 3px solid #00f0a8;
+            padding: 10px 16px; background: rgba(0, 240, 168, 0.05);
+            margin-bottom: 30px; line-height: 1.6;
+            display: flex; justify-content: space-between; align-items: center;
         }
 
         .strategy-count {
-            color: #00f0a8;
-            font-weight: 800;
-            font-size: 1.1rem;
+            color: #00f0a8; font-weight: 800; font-size: 1.1rem;
             text-shadow: 0 0 8px rgba(0, 240, 168, 0.5);
         }
 
-        /* ================= 分类标签框 ================= */
         .section-header {
             background: linear-gradient(90deg, rgba(0, 240, 168, 0.15) 0%, transparent 100%);
-            padding: 8px 16px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            border-left: 4px solid #00f0a8;
+            padding: 8px 16px; margin-bottom: 20px;
+            display: flex; align-items: center; border-left: 4px solid #00f0a8;
         }
 
-        .section-header h2 {
-            margin: 0;
-            font-size: 1rem;
-            color: #fff;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
+        .section-header h2 { margin: 0; font-size: 1rem; color: #fff; font-weight: 700; letter-spacing: 1px; }
 
         /* ================= 表单控制区 ================= */
         .settings {
@@ -146,7 +108,12 @@
             justify-content: space-between; align-items: flex-end; margin-bottom: 24px;
         }
 
-        .field { flex: 1 1 180px; min-width: 160px; }
+        .field { flex: 1 1 140px; min-width: 120px; }
+
+        .quick-label {
+            display: block; color: #88949d; font-weight: 700;
+            margin-bottom: 8px; font-size: 0.85rem; letter-spacing: 1px;
+        }
 
         label {
             display: block; color: #88949d; font-weight: 700;
@@ -155,14 +122,10 @@
 
         .input-group {
             display: flex; align-items: center; background: rgba(0, 0, 0, 0.4);
-            border: 1px solid #333c44;
-            padding: 2px 8px 2px 16px; transition: all 0.2s;
+            border: 1px solid #333c44; padding: 2px 8px 2px 16px; transition: all 0.2s;
         }
 
-        .input-group:focus-within {
-            border-color: #00f0a8; 
-            box-shadow: 0 0 10px rgba(0, 240, 168, 0.2);
-        }
+        .input-group:focus-within { border-color: #00f0a8; box-shadow: 0 0 10px rgba(0, 240, 168, 0.2); }
 
         .input-group input {
             border: none; background: transparent; font-size: 1.1rem;
@@ -174,28 +137,87 @@
 
         .checkbox-group {
             display: flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.4);
-            border: 1px solid #333c44; padding: 12px 16px;
-            cursor: pointer; user-select: none; font-weight: 700;
-            color: #e0e0e0; transition: 0.15s; height: 52px; font-size: 0.9rem;
+            border: 1px solid #333c44; padding: 12px 16px; cursor: pointer;
+            font-weight: 700; color: #e0e0e0; transition: 0.15s; height: 52px; font-size: 0.9rem;
         }
 
         .checkbox-group:hover { border-color: #00f0a8; }
         .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: #00f0a8; cursor: pointer; margin: 0; }
 
         /* ================= 按钮 ================= */
-        .row-buttons { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
-
-        .btn {
-            background: rgba(255, 255, 255, 0.05); border: 1px solid #444c54;
-            color: #ccc; font-weight: 700; cursor: pointer; font-size: 0.9rem;
-            transition: all 0.2s; flex: 1 1 auto; display: flex;
-            align-items: center; justify-content: center; padding: 12px 20px;
-            letter-spacing: 1px;
+        /* 快捷按钮网格 */
+        .row-buttons { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px; 
+            width: 100%;
+            margin-bottom: 20px;
         }
 
-        .btn:hover { background: rgba(0, 240, 168, 0.1); color: #fff; border-color: #00f0a8; }
+        /* 基础按钮样式 */
+        .btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03); 
+            border: 1px solid #444c54;
+            color: #88949d; 
+            font-weight: 700; 
+            cursor: pointer; 
+            font-size: 0.95rem;
+            transition: all 0.2s; 
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            padding: 14px 5px; 
+            letter-spacing: 2px;
+            overflow: hidden;
+        }
 
-        /* 🌟 核心高亮按钮 */
+        /* 快捷按钮的边框装饰 */
+        .btn:not(.btn-primary)::before,
+        .btn:not(.btn-primary)::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 10px;
+            height: 40%;
+            border: 1px solid #555e68;
+            transform: translateY(-50%);
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none;
+        }
+
+        /* 左侧括号 */
+        .btn:not(.btn-primary)::before {
+            left: 12px;
+            border-right: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        /* 右侧括号 */
+        .btn:not(.btn-primary)::after {
+            right: 12px;
+            border-left: none;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* 鼠标悬浮在快捷按钮上的效果 */
+        .btn:not(.btn-primary):hover { 
+            background: rgba(0, 240, 168, 0.08); 
+            color: #00f0a8; 
+            border-color: #00f0a8; 
+        }
+
+        /* 悬浮时括号向外散开，颜色变绿 */
+        .btn:not(.btn-primary):hover::before {
+            left: 8px;
+            border-color: #00f0a8;
+        }
+        .btn:not(.btn-primary):hover::after {
+            right: 8px;
+            border-color: #00f0a8;
+        }
+
+        /* 主按钮样式（开始抽取） */
         .btn-primary {
             background: #00f0a8; 
             border: none; 
@@ -209,17 +231,22 @@
             transition: all 0.2s;
         }
 
-        .btn-primary:hover { 
-            background: #33ffbf; 
-            box-shadow: 0 0 30px rgba(0, 240, 168, 0.6);
-            transform: translateY(-1px);
-        }
+        .btn-primary:hover { background: #33ffbf; box-shadow: 0 0 30px rgba(0, 240, 168, 0.6); transform: translateY(-1px); }
         .btn-primary:active { transform: translateY(1px); }
+        
+        /* 抽卡滚动中禁用按钮 */
+        .btn-primary:disabled {
+            background: #1e2c2b;
+            color: #44605b;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+            border: 1px solid #2a3d39;
+        }
 
-        /* ================= 结果展示区 (矩阵网格布局) ================= */
+        /* ================= 结果展示区 ================= */
         .result-area {
-            background: rgba(0, 0, 0, 0.3); 
-            border: 1px solid #2a3238;
+            background: rgba(0, 0, 0, 0.3); border: 1px solid #2a3238;
             padding: 20px; margin-top: 20px;
         }
 
@@ -230,32 +257,21 @@
 
         .result-header h2 { font-size: 1.1rem; margin: 0; color: #fff; font-weight: 700; }
 
-        .count-badge {
-            color: #00f0a8;
-            font-size: 0.9rem; font-weight: 800;
-            margin-left: 10px;
-        }
+        .count-badge { color: #00f0a8; font-size: 0.9rem; font-weight: 800; margin-left: 10px; }
 
-        /* 布局：使用 Grid 网格，强制排列成类似截图的矩阵 */
         .strategies-grid {
             display: grid;
-            /* 自适应列数，每列最小 110px，像游戏里的卡槽 */
             grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
             gap: 12px;
             min-height: 80px;
         }
 
-        /* ================= 📸 策略卡片 (高度还原截图的方形头像) ================= */
+        /* ================= 策略卡片 ================= */
         .strategy-card {
-            /* 深色玻璃质感 */
             background: rgba(20, 25, 30, 0.8);
-            /* 细微的边框 */
             border: 1px solid #3a444c;
-            /* 竖长条的方形卡片 */
             aspect-ratio: 3 / 4; 
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            display: flex; flex-direction: column; align-items: center;
             position: relative;
             animation: fadeIn 0.3s ease-out;
             overflow: hidden;
@@ -263,14 +279,12 @@
             cursor: pointer;
         }
 
-        /* 模拟截图中选中的高亮边框和光晕 */
         .strategy-card:hover {
             border-color: #00f0a8;
             box-shadow: 0 0 15px rgba(0, 240, 168, 0.4), inset 0 0 20px rgba(0, 240, 168, 0.1);
             transform: translateY(-2px);
         }
 
-        /* 卡片底部的微光渐变，增加立体感 */
         .strategy-card::after {
             content: '';
             position: absolute;
@@ -279,110 +293,64 @@
             pointer-events: none;
         }
 
-        /* 右上角序号 (极小) */
         .strategy-index {
-            position: absolute;
-            top: 4px; right: 4px;
-            color: #00f0a8;
-            font-size: 0.6rem;
-            font-weight: 900;
-            z-index: 2;
-            opacity: 0.7;
-            text-shadow: 1px 1px 2px #000;
+            position: absolute; top: 4px; right: 4px;
+            color: #00f0a8; font-size: 0.6rem; font-weight: 900;
+            z-index: 2; opacity: 0.7; text-shadow: 1px 1px 2px #000;
         }
 
-        /* 图片容器：占据卡片的上半部分，方形铺满 */
         .strategy-img-container {
-            width: 100%;
-            /* 头像区占卡片的 75% 左右高度 */
-            height: 75%; 
-            background: #090c0f;
-            position: relative;
-            overflow: hidden;
+            width: 100%; height: 75%; background: #090c0f;
+            position: relative; overflow: hidden;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .strategy-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; 
-            object-position: center 15%;
-            /* 加入偏青色的色调滤镜，统一视觉 */
+            width: 100%; height: 100%;
+            object-fit: cover; object-position: center 15%;
             filter: brightness(0.9) contrast(1.1);
             transition: transform 0.3s ease, filter 0.3s ease;
-            /* 默认稍微暗一点 */
             opacity: 0.85; 
         }
 
-        /* 悬浮时图片变亮、放大 */
         .strategy-card:hover .strategy-img-container img {
             transform: scale(1.08);
             filter: brightness(1.1) contrast(1.1) drop-shadow(0 0 10px rgba(0, 240, 168, 0.3));
             opacity: 1;
         }
 
-        /* 模拟截图中头像上的 “十字瞄准线” 装饰 */
         .strategy-img-container::before {
             content: '';
-            position: absolute;
-            top: 50%; left: 50%;
+            position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             width: 80%; height: 80%;
             border: 1px dashed rgba(0, 240, 168, 0.15);
-            border-radius: 50%;
-            z-index: 1;
-            pointer-events: none;
+            border-radius: 50%; z-index: 1; pointer-events: none;
         }
 
-        /* 图片加载失败的占位图 */
         .img-placeholder {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #333c44;
-            font-size: 0.6rem;
-            font-weight: 700;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            color: #333c44; font-size: 0.6rem; font-weight: 700;
             background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0, 240, 168, 0.05) 5px, rgba(0, 240, 168, 0.05) 10px);
         }
 
-        /* 文字区域：卡片的下半部分 */
         .strategy-name {
-            width: 100%;
-            height: 25%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 4px;
-            color: #e0e0e0; 
-            font-weight: 700;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            z-index: 2;
-            background: #14181b;
+            width: 100%; height: 25%;
+            display: flex; align-items: center; justify-content: center;
+            padding: 0 4px; color: #e0e0e0; font-weight: 700; font-size: 0.85rem;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            z-index: 2; background: #14181b;
         }
 
-        /* 空状态 */
         .empty-message {
-            grid-column: 1 / -1;
-            width: 100%;
-            color: #555;
-            justify-content: center;
-            padding: 40px;
-            text-align: center;
-            background: transparent;
-            border: 1px dashed #333;
-            box-shadow: none;
-            aspect-ratio: auto;
+            grid-column: 1 / -1; width: 100%;
+            color: #555; justify-content: center; padding: 40px; text-align: center;
+            background: transparent; border: 1px dashed #333; box-shadow: none; aspect-ratio: auto;
         }
         .empty-message .strategy-img-container { display: none; }
         .empty-message::after { display: none; }
 
-        /* 复制按钮 */
         .copy-btn {
             background: transparent; border: 1px solid #555;
             color: #aaa; font-weight: 700; cursor: pointer; font-size: 0.8rem;
@@ -391,10 +359,17 @@
 
         .copy-btn:hover { border-color: #00f0a8; color: #00f0a8; }
 
+        /* ================= 底部信息 ================= */
         .footer-note {
             color: #555; font-size: 0.75rem; margin-top: 24px;
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-note strong {
+            color: #777; /* 稍微提亮一点作者名字 */
+            font-weight: 700;
         }
 
         .error-msg {
@@ -408,11 +383,11 @@
             100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        /* 手机端优化 */
         @media (max-width: 600px) {
             .card { padding: 20px 16px; }
             h1 { font-size: 1.3rem; }
             .field { flex: 1 1 100%; }
+            .row-buttons { grid-template-columns: repeat(2, 1fr); } 
             .strategies-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
             .sub { flex-direction: column; align-items: flex-start; gap: 8px; }
         }
@@ -422,7 +397,7 @@
 <div class="card">
     <h1>
         战术策略生成终端
-        <span>SYS.ONLINE</span>
+        <span>Arknights</span>
     </h1>
     
     <div class="sub">
@@ -449,10 +424,23 @@
                 <span>不重复抽取</span>
             </div>
         </div>
-        <div class="field" style="flex: 2 1 260px; display: flex; gap: 12px; align-items: flex-end;">
-            <button class="btn" id="pickOneBtn">// 单次</button>
-            <button class="btn" id="pickThreeBtn">// 三次</button>
+        <div class="field" style="flex: 1 1 140px;">
+            <label>▶ 视觉特效</label>
+            <div class="checkbox-group" id="rollToggle">
+                <input type="checkbox" id="rollCheckbox" checked>
+                <span>抽卡滚动模式</span>
+            </div>
         </div>
+    </div>
+
+    <div class="quick-label">▶ 快捷抽取</div>
+
+    <!-- 快捷按钮 -->
+    <div class="row-buttons">
+        <button class="btn" id="pickOneBtn">单次</button>
+        <button class="btn" id="pickTwoBtn">两次</button>
+        <button class="btn" id="pickThreeBtn">三次</button>
+        <button class="btn" id="pickFourBtn">四次</button>
     </div>
 
     <button class="btn-primary btn" id="generateBtn" style="width: 100%;">
@@ -468,15 +456,15 @@
             </h2>
             <button class="copy-btn" id="copyBtn">[ 导出结果 ]</button>
         </div>
-        <!-- 使用 Grid 矩阵布局 -->
         <div id="strategiesContainer" class="strategies-grid">
             <div class="strategy-card empty-message">[ 等待指令输入... ]</div>
         </div>
     </div>
 
+    <!-- 底部信息更新 -->
     <div class="footer-note">
         <span>© RHODES ISLAND TACTICAL SYSTEM</span>
-        <span>安全节点: <strong id="poolCountFooter">0</strong></span>
+        <span>Made by <strong>Gene</strong> with DeepSeek</span>
     </div>
 </div>
 
@@ -503,9 +491,15 @@
         const countInput = document.getElementById('countInput');
         const uniqueCheckbox = document.getElementById('uniqueCheckbox');
         const uniqueToggle = document.getElementById('uniqueToggle');
+        const rollCheckbox = document.getElementById('rollCheckbox');
+        const rollToggle = document.getElementById('rollToggle');
         const generateBtn = document.getElementById('generateBtn');
+        
         const pickOneBtn = document.getElementById('pickOneBtn');
+        const pickTwoBtn = document.getElementById('pickTwoBtn');
         const pickThreeBtn = document.getElementById('pickThreeBtn');
+        const pickFourBtn = document.getElementById('pickFourBtn');
+
         const strategiesContainer = document.getElementById('strategiesContainer');
         const countBadge = document.getElementById('countBadge');
         const errorMsg = document.getElementById('errorMsg');
@@ -515,7 +509,12 @@
 
         const totalCount = STRATEGIES_DATA.length;
         totalStrategiesCount.textContent = totalCount;
-        poolCountFooter.textContent = totalCount;
+        // 注意：此处的 poolCountFooter 元素已从 HTML 移除，所以这行代码如果执行会报错
+        // 但由于之前的代码结构中它被包含了，如果控制台报错，删掉下面这行即可
+        if(poolCountFooter) poolCountFooter.textContent = totalCount;
+
+        let isRolling = false;
+        let rollTimer = null;
 
         function showError(message, duration = 3000) {
             errorMsg.textContent = `[ WARNING ] ${message}`;
@@ -569,25 +568,6 @@
             return result;
         }
 
-        function generateStrategies() {
-            clearError();
-            const count = getValidatedCount();
-            const unique = uniqueCheckbox.checked;
-            let picked;
-
-            if (unique) {
-                if (count > STRATEGIES_DATA.length) {
-                    showError(`不重复抽取模式最多只能选 ${STRATEGIES_DATA.length} 个`);
-                    return;
-                }
-                picked = pickUnique(STRATEGIES_DATA, count);
-            } else {
-                picked = pickWithReplacement(STRATEGIES_DATA, count);
-            }
-
-            renderStrategies(picked);
-        }
-
         function renderStrategies(strategies) {
             if (!strategies || strategies.length === 0) {
                 strategiesContainer.innerHTML = `<div class="strategy-card empty-message">[ 等待指令输入... ]</div>`;
@@ -600,7 +580,6 @@
                 const card = document.createElement('div');
                 card.className = 'strategy-card';
                 
-                // 构建全新的矩阵方形卡片
                 card.innerHTML = `
                     <span class="strategy-index">${(index + 1).toString().padStart(2, '0')}</span>
                     <div class="strategy-img-container">
@@ -616,6 +595,81 @@
             strategiesContainer.innerHTML = '';
             strategiesContainer.appendChild(fragment);
             countBadge.textContent = `${strategies.length} 条`;
+        }
+
+        function startRollAnimation(finalStrategies) {
+            isRolling = true;
+            generateBtn.disabled = true;
+            generateBtn.textContent = '数据解析中...';
+            
+            strategiesContainer.innerHTML = '';
+            countBadge.textContent = `解析中...`;
+
+            let rollTime = 0;
+            const rollDuration = 1800; 
+            let delay = 50; 
+
+            function rollFrame() {
+                const tempPick = [];
+                for (let i = 0; i < finalStrategies.length; i++) {
+                    const randItem = STRATEGIES_DATA[Math.floor(Math.random() * STRATEGIES_DATA.length)];
+                    tempPick.push(randItem);
+                }
+                renderStrategies(tempPick);
+
+                rollTime += delay;
+
+                if (rollTime < rollDuration) {
+                    if (rollTime > rollDuration * 0.5) {
+                        delay += 15; 
+                    } else if (rollTime > rollDuration * 0.2) {
+                        delay += 5;
+                    }
+                    rollTimer = setTimeout(rollFrame, delay);
+                } else {
+                    finishRoll(finalStrategies);
+                }
+            }
+
+            rollFrame();
+        }
+
+        function finishRoll(finalStrategies) {
+            if (rollTimer) clearTimeout(rollTimer);
+            renderStrategies(finalStrategies);
+            
+            isRolling = false;
+            generateBtn.disabled = false;
+            generateBtn.textContent = '开始抽取';
+            
+            strategiesContainer.style.animation = 'none';
+            void strategiesContainer.offsetWidth; 
+            strategiesContainer.style.animation = 'fadeIn 0.3s ease-out';
+        }
+
+        function generateStrategies() {
+            if (isRolling) return; 
+            clearError();
+            const count = getValidatedCount();
+            const unique = uniqueCheckbox.checked;
+            const useAnimation = rollCheckbox.checked;
+            let picked;
+
+            if (unique) {
+                if (count > STRATEGIES_DATA.length) {
+                    showError(`不重复抽取模式最多只能选 ${STRATEGIES_DATA.length} 个`);
+                    return;
+                }
+                picked = pickUnique(STRATEGIES_DATA, count);
+            } else {
+                picked = pickWithReplacement(STRATEGIES_DATA, count);
+            }
+
+            if (useAnimation) {
+                startRollAnimation(picked);
+            } else {
+                renderStrategies(picked);
+            }
         }
 
         function copyResults() {
@@ -649,40 +703,33 @@
             });
         }
 
-        function pickOne() {
-            countInput.value = 1;
-            uniqueCheckbox.checked = true;
-            generateStrategies();
-        }
-
-        function pickThree() {
-            const maxCount = Math.min(3, STRATEGIES_DATA.length);
+        function handleQuickPick(num) {
+            if (isRolling) return;
+            const maxCount = Math.min(num, STRATEGIES_DATA.length);
             countInput.value = maxCount;
-            if (STRATEGIES_DATA.length >= 3) {
+            if (STRATEGIES_DATA.length >= num) {
                 uniqueCheckbox.checked = true;
             } else {
                 uniqueCheckbox.checked = false;
-                showError('策略池不足 3 个，已切换为可重复模式');
+                if (num > 1) showError(`策略池不足 ${num} 个，已切换为可重复模式`);
             }
             generateStrategies();
         }
 
         generateBtn.addEventListener('click', generateStrategies);
-        pickOneBtn.addEventListener('click', pickOne);
-        pickThreeBtn.addEventListener('click', pickThree);
+        
+        pickOneBtn.addEventListener('click', () => handleQuickPick(1));
+        pickTwoBtn.addEventListener('click', () => handleQuickPick(2));
+        pickThreeBtn.addEventListener('click', () => handleQuickPick(3));
+        pickFourBtn.addEventListener('click', () => handleQuickPick(4));
+
         copyBtn.addEventListener('click', copyResults);
 
         countInput.addEventListener('blur', () => {
             let val = parseInt(countInput.value, 10);
             if (isNaN(val) || val < 1) val = 1;
-            if (val > STRATEGIES_DATA.length) {
-                val = STRATEGIES_DATA.length;
-                showError(`最大值限制为 ${STRATEGIES_DATA.length}`);
-            }
-            if (val > 100) {
-                val = 100;
-                showError('单次执行上限为 100');
-            }
+            if (val > STRATEGIES_DATA.length) val = STRATEGIES_DATA.length;
+            if (val > 100) val = 100;
             countInput.value = val;
         });
 
@@ -694,14 +741,21 @@
         });
 
         uniqueToggle.addEventListener('click', (e) => {
-            if (e.target.tagName !== 'INPUT') {
+            if (e.target.tagName !== 'INPUT' && !isRolling) {
                 uniqueCheckbox.checked = !uniqueCheckbox.checked;
+            }
+        });
+
+        rollToggle.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'INPUT' && !isRolling) {
+                rollCheckbox.checked = !rollCheckbox.checked;
             }
         });
 
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
-                pickOne();
+                const initialPick = pickUnique(STRATEGIES_DATA, 1);
+                renderStrategies(initialPick);
             }, 100);
         });
     })();
