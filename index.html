@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RHODES ISLAND // 绝境模拟终端</title>
+    <title>RHODES ISLAND // 战术策略生成终端</title>
     <style>
         /* ================= 全局基础设定 ================= */
         * {
             box-sizing: border-box;
-            /* 使用偏向工业风格的字体 */
             font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
         }
 
         body {
-            /* 深邃的黑灰底色 */
-            background-color: #121417; 
-            /* 模拟游戏背景的暗纹网格 */
+            /* 极暗的底色，带有一点点青色调 */
+            background-color: #0a0e11; 
+            /* 模拟游戏界面的细微噪点和网格 */
             background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 30px 30px;
+                linear-gradient(rgba(0, 240, 168, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 168, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
             min-height: 100vh;
             margin: 0;
             display: flex;
@@ -30,27 +29,28 @@
             overflow-x: hidden;
         }
 
-        /* 屏幕边缘暗角 */
+        /* 屏幕边缘极暗的暗角 */
         body::after {
             content: '';
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
             pointer-events: none;
-            background: radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.7) 100%);
+            background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
             z-index: 9999;
         }
 
-        /* ================= 主面板 ================= */
+        /* ================= 主面板 (玻璃拟态) ================= */
         .card {
-            background: #191c1f;
-            /* 细微的边框和内阴影 */
-            border: 1px solid #33383d;
+            /* 半透明深色背景，带毛玻璃效果 */
+            background: rgba(18, 24, 28, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 240, 168, 0.15);
             border-radius: 0;
             box-shadow: 
-                0 15px 40px rgba(0, 0, 0, 0.8), 
-                inset 0 0 20px rgba(0, 0, 0, 0.5);
-            padding: 30px 40px;
-            max-width: 950px;
+                0 20px 50px rgba(0, 0, 0, 0.8),
+                inset 0 0 30px rgba(0, 240, 168, 0.02);
+            padding: 35px 40px;
+            max-width: 1000px;
             width: 100%;
             position: relative;
         }
@@ -60,9 +60,10 @@
         .card::after {
             content: '';
             position: absolute;
-            width: 15px; height: 15px;
-            border-color: #7b7f85; /* 灰银色 */
+            width: 20px; height: 20px;
+            border-color: #00f0a8;
             border-style: solid;
+            opacity: 0.6;
         }
         .card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
         .card::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
@@ -73,39 +74,40 @@
             font-weight: 800; 
             margin: 0 0 15px 0;
             color: #ffffff; 
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             display: flex; 
             align-items: center; 
             gap: 12px; 
             flex-wrap: wrap;
         }
 
-        /* 模拟截图顶部的活动标签 */
+        /* 标题左侧的亮条 */
         h1::before {
             content: '';
             display: inline-block;
             width: 6px;
             height: 24px;
-            background: #00f0a8; /* 荧光绿 */
-            margin-right: 5px;
+            background: #00f0a8;
+            box-shadow: 0 0 10px rgba(0, 240, 168, 0.5);
         }
 
         h1 span {
-            background: #00f0a8; 
-            color: #111; 
-            font-size: 0.75rem;
+            background: transparent; 
+            color: #00f0a8; 
+            font-size: 0.8rem;
             padding: 2px 8px; 
             font-weight: 800; 
             letter-spacing: 2px;
-            transform: skewX(-10deg); /* 倾斜字体 */
+            border: 1px solid #00f0a8;
+            transform: skewX(-10deg);
         }
 
         .sub {
-            color: #a0a5aa; 
+            color: #88949d; 
             font-size: 0.85rem; 
-            border-left: 3px solid #555;
+            border-left: 3px solid #00f0a8;
             padding: 10px 16px; 
-            background: #141618;
+            background: rgba(0, 240, 168, 0.05);
             margin-bottom: 30px; 
             line-height: 1.6;
             display: flex;
@@ -116,23 +118,24 @@
         .strategy-count {
             color: #00f0a8;
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 1.1rem;
+            text-shadow: 0 0 8px rgba(0, 240, 168, 0.5);
         }
 
         /* ================= 分类标签框 ================= */
         .section-header {
-            background: #24282d;
+            background: linear-gradient(90deg, rgba(0, 240, 168, 0.15) 0%, transparent 100%);
             padding: 8px 16px;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
-            border-left: 4px solid #666;
+            border-left: 4px solid #00f0a8;
         }
 
         .section-header h2 {
             margin: 0;
             font-size: 1rem;
-            color: #e0e0e0;
+            color: #fff;
             font-weight: 700;
             letter-spacing: 1px;
         }
@@ -146,13 +149,13 @@
         .field { flex: 1 1 180px; min-width: 160px; }
 
         label {
-            display: block; color: #a0a5aa; font-weight: 700;
+            display: block; color: #88949d; font-weight: 700;
             margin-bottom: 8px; font-size: 0.85rem; letter-spacing: 1px;
         }
 
         .input-group {
-            display: flex; align-items: center; background: #0d1012;
-            border: 1px solid #3a4046;
+            display: flex; align-items: center; background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #333c44;
             padding: 2px 8px 2px 16px; transition: all 0.2s;
         }
 
@@ -167,32 +170,32 @@
             outline: none; font-family: inherit;
         }
 
-        .input-group .unit { font-size: 0.8rem; color: #777; margin-right: 8px; font-weight: 700; }
+        .input-group .unit { font-size: 0.8rem; color: #555; margin-right: 8px; font-weight: 700; }
 
         .checkbox-group {
-            display: flex; align-items: center; gap: 10px; background: #0d1012;
-            border: 1px solid #3a4046; padding: 12px 16px;
+            display: flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #333c44; padding: 12px 16px;
             cursor: pointer; user-select: none; font-weight: 700;
             color: #e0e0e0; transition: 0.15s; height: 52px; font-size: 0.9rem;
         }
 
-        .checkbox-group:hover { border-color: #666; }
+        .checkbox-group:hover { border-color: #00f0a8; }
         .checkbox-group input[type="checkbox"] { width: 16px; height: 16px; accent-color: #00f0a8; cursor: pointer; margin: 0; }
 
         /* ================= 按钮 ================= */
         .row-buttons { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 
         .btn {
-            background: #2a2e33; border: 1px solid #4a5058;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid #444c54;
             color: #ccc; font-weight: 700; cursor: pointer; font-size: 0.9rem;
             transition: all 0.2s; flex: 1 1 auto; display: flex;
             align-items: center; justify-content: center; padding: 12px 20px;
             letter-spacing: 1px;
         }
 
-        .btn:hover { background: #353b42; color: #fff; border-color: #777; }
+        .btn:hover { background: rgba(0, 240, 168, 0.1); color: #fff; border-color: #00f0a8; }
 
-        /* 🌟 核心高亮按钮：模仿截图右下角的“准备就绪” */
+        /* 🌟 核心高亮按钮 */
         .btn-primary {
             background: #00f0a8; 
             border: none; 
@@ -201,7 +204,7 @@
             padding: 16px 24px; 
             letter-spacing: 2px;
             font-weight: 900;
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%); /* 右下角切角 */
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
             box-shadow: 0 0 20px rgba(0, 240, 168, 0.3);
             transition: all 0.2s;
         }
@@ -213,10 +216,10 @@
         }
         .btn-primary:active { transform: translateY(1px); }
 
-        /* ================= 结果展示区 ================= */
+        /* ================= 结果展示区 (矩阵网格布局) ================= */
         .result-area {
-            background: #141618; 
-            border: 1px solid #2a2e33;
+            background: rgba(0, 0, 0, 0.3); 
+            border: 1px solid #2a3238;
             padding: 20px; margin-top: 20px;
         }
 
@@ -233,105 +236,151 @@
             margin-left: 10px;
         }
 
-        /* ================= 策略卡片 (贴合截图的六边形图标风) ================= */
+        /* 布局：使用 Grid 网格，强制排列成类似截图的矩阵 */
         .strategies-grid {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center; 
-            align-items: center;
-            gap: 16px;
+            display: grid;
+            /* 自适应列数，每列最小 110px，像游戏里的卡槽 */
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
             min-height: 80px;
         }
 
+        /* ================= 📸 策略卡片 (高度还原截图的方形头像) ================= */
         .strategy-card {
-            width: 260px; 
-            background: #1e2226;
-            border: 1px solid #33383d;
+            /* 深色玻璃质感 */
+            background: rgba(20, 25, 30, 0.8);
+            /* 细微的边框 */
+            border: 1px solid #3a444c;
+            /* 竖长条的方形卡片 */
+            aspect-ratio: 3 / 4; 
             display: flex;
+            flex-direction: column;
             align-items: center;
             position: relative;
             animation: fadeIn 0.3s ease-out;
             overflow: hidden;
             transition: all 0.2s;
+            cursor: pointer;
         }
 
+        /* 模拟截图中选中的高亮边框和光晕 */
         .strategy-card:hover {
             border-color: #00f0a8;
-            box-shadow: 0 0 15px rgba(0, 240, 168, 0.15);
+            box-shadow: 0 0 15px rgba(0, 240, 168, 0.4), inset 0 0 20px rgba(0, 240, 168, 0.1);
+            transform: translateY(-2px);
         }
 
+        /* 卡片底部的微光渐变，增加立体感 */
+        .strategy-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 50%;
+            background: linear-gradient(0deg, rgba(0, 240, 168, 0.15) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* 右上角序号 (极小) */
         .strategy-index {
             position: absolute;
-            top: 0; right: 0;
-            background: rgba(0, 240, 168, 0.2);
+            top: 4px; right: 4px;
             color: #00f0a8;
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             font-weight: 900;
-            padding: 2px 6px;
             z-index: 2;
+            opacity: 0.7;
+            text-shadow: 1px 1px 2px #000;
         }
 
-        /* 左侧小头像容器 */
+        /* 图片容器：占据卡片的上半部分，方形铺满 */
         .strategy-img-container {
-            width: 55px;
-            height: 55px;
-            flex-shrink: 0; 
-            background: #000;
+            width: 100%;
+            /* 头像区占卡片的 75% 左右高度 */
+            height: 75%; 
+            background: #090c0f;
             position: relative;
             overflow: hidden;
-            border-right: 1px solid #33383d;
-            margin: 6px; /* 留出边距更像图标 */
-            border-radius: 50%; /* 圆形头像，更贴近游戏的图标感 */
-            border: 1px solid #444;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .strategy-img-container img {
             width: 100%;
             height: 100%;
             object-fit: cover; 
-            object-position: center 20%;
-            transition: transform 0.3s ease;
+            object-position: center 15%;
+            /* 加入偏青色的色调滤镜，统一视觉 */
+            filter: brightness(0.9) contrast(1.1);
+            transition: transform 0.3s ease, filter 0.3s ease;
+            /* 默认稍微暗一点 */
+            opacity: 0.85; 
         }
 
+        /* 悬浮时图片变亮、放大 */
         .strategy-card:hover .strategy-img-container img {
-            transform: scale(1.15);
+            transform: scale(1.08);
+            filter: brightness(1.1) contrast(1.1) drop-shadow(0 0 10px rgba(0, 240, 168, 0.3));
+            opacity: 1;
         }
 
+        /* 模拟截图中头像上的 “十字瞄准线” 装饰 */
+        .strategy-img-container::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%; height: 80%;
+            border: 1px dashed rgba(0, 240, 168, 0.15);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* 图片加载失败的占位图 */
         .img-placeholder {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #555;
-            font-size: 0.55rem;
+            color: #333c44;
+            font-size: 0.6rem;
             font-weight: 700;
-            background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.05) 5px, rgba(255,255,255,0.05) 10px);
+            background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0, 240, 168, 0.05) 5px, rgba(0, 240, 168, 0.05) 10px);
         }
 
-        /* 右侧文字容器 */
+        /* 文字区域：卡片的下半部分 */
         .strategy-name {
-            padding: 0 12px;
-            color: #fff; 
+            width: 100%;
+            height: 25%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            color: #e0e0e0; 
             font-weight: 700;
-            font-size: 1rem;
-            flex: 1;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            z-index: 2;
+            background: #14181b;
         }
 
+        /* 空状态 */
         .empty-message {
+            grid-column: 1 / -1;
             width: 100%;
             color: #555;
             justify-content: center;
             padding: 40px;
             text-align: center;
             background: transparent;
-            border: none;
+            border: 1px dashed #333;
             box-shadow: none;
+            aspect-ratio: auto;
         }
         .empty-message .strategy-img-container { display: none; }
+        .empty-message::after { display: none; }
 
         /* 复制按钮 */
         .copy-btn {
@@ -340,7 +389,7 @@
             padding: 6px 16px; transition: all 0.15s;
         }
 
-        .copy-btn:hover { border-color: #fff; color: #fff; }
+        .copy-btn:hover { border-color: #00f0a8; color: #00f0a8; }
 
         .footer-note {
             color: #555; font-size: 0.75rem; margin-top: 24px;
@@ -355,15 +404,16 @@
         }
 
         @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(10px); }
-            100% { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
+        /* 手机端优化 */
         @media (max-width: 600px) {
             .card { padding: 20px 16px; }
             h1 { font-size: 1.3rem; }
             .field { flex: 1 1 100%; }
-            .strategy-card { width: 100%; }
+            .strategies-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
             .sub { flex-direction: column; align-items: flex-start; gap: 8px; }
         }
     </style>
@@ -371,7 +421,7 @@
 <body>
 <div class="card">
     <h1>
-        战术策略终端
+        战术策略生成终端
         <span>SYS.ONLINE</span>
     </h1>
     
@@ -380,7 +430,6 @@
         <span>可用策略: <span class="strategy-count" id="totalStrategiesCount">0</span> 条</span>
     </div>
 
-    <!-- 模仿游戏内的分类标签 -->
     <div class="section-header">
         <h2>核心参数设置</h2>
     </div>
@@ -406,14 +455,12 @@
         </div>
     </div>
 
-    <!-- 准备就绪按钮 -->
     <button class="btn-primary btn" id="generateBtn" style="width: 100%;">
         开始抽取
     </button>
 
     <div id="errorMsg" class="error-msg"></div>
 
-    <!-- 结果展示区 -->
     <div class="result-area">
         <div class="result-header">
             <h2>
@@ -421,6 +468,7 @@
             </h2>
             <button class="copy-btn" id="copyBtn">[ 导出结果 ]</button>
         </div>
+        <!-- 使用 Grid 矩阵布局 -->
         <div id="strategiesContainer" class="strategies-grid">
             <div class="strategy-card empty-message">[ 等待指令输入... ]</div>
         </div>
@@ -434,7 +482,6 @@
 
 <script>
     (function() {
-        // 数据源（已包含百炼嘉维尔）
         const STRATEGY_NAMES = [
             "阿米娅", "歌利亚", "大帝", "卡莱莎", "伊奥莱塔·罗素", "百炼嘉维尔", "天空盒", "风丸", "妮芙", "夕",
             "但书", "大嘴莫布", "杰西卡", "华法琳", "桑葚", "奥达", "陈", "老鲤", "芬", "Touch",
@@ -553,6 +600,7 @@
                 const card = document.createElement('div');
                 card.className = 'strategy-card';
                 
+                // 构建全新的矩阵方形卡片
                 card.innerHTML = `
                     <span class="strategy-index">${(index + 1).toString().padStart(2, '0')}</span>
                     <div class="strategy-img-container">
