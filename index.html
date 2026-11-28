@@ -171,72 +171,73 @@
             letter-spacing: 1px; background: rgba(199, 167, 82, 0.05);
         }
 
-        /* ================= 策略卡片 (优化显示) ================= */
+        /* ================= 🎯 策略卡片 (横向精致版) ================= */
         .strategies-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 16px;
+            /* 卡片宽度自适应，最小 240px */
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
             min-height: 80px;
         }
 
         .strategy-card {
-            background: rgba(126, 181, 152, 0.05);
-            border: 1px solid rgba(126, 181, 152, 0.3);
+            /* 模仿游戏内深绿色渐变背景 */
+            background: linear-gradient(90deg, #11302a 0%, #16251f 100%);
+            border: 1px solid rgba(126, 181, 152, 0.2);
             display: flex;
-            flex-direction: column;
+            align-items: center;
             position: relative;
             animation: fadeIn 0.3s ease-out;
             overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
         }
         
+        /* 左侧黄色小竖条装饰 */
         .strategy-card::before {
             content: '';
             position: absolute;
-            top: -1px; left: -1px;
-            width: 12px; height: 12px;
-            border-top: 2px solid #c7a752;
-            border-left: 2px solid #c7a752;
+            top: 0; left: 0; bottom: 0;
+            width: 3px;
+            background: #c7a752;
             z-index: 2;
         }
 
+        /* 序号挪到右上角 */
         .strategy-index {
             position: absolute;
-            top: 8px; right: 8px;
+            top: 6px; right: 8px;
             background: #c7a752;
             color: #121619;
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             font-weight: 900;
-            padding: 2px 6px;
+            padding: 1px 5px;
             z-index: 2;
+            opacity: 0.8;
         }
 
-        /* 图片容器 */
+        /* 左侧小头像容器 */
         .strategy-img-container {
-            width: 100%;
-            height: 160px; /* 高度适中 */
-            /* 增加一个渐变底色，防止透明背景图片看不清 */
-            background: radial-gradient(circle at center, #1a2228 0%, #0d1114 100%);
-            border-bottom: 1px solid rgba(126, 181, 152, 0.2);
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0; /* 防止头像被挤压 */
+            background: #0d1114;
             position: relative;
             overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-right: 1px solid rgba(126, 181, 152, 0.1);
         }
 
         .strategy-img-container img {
             width: 100%;
             height: 100%;
-            /* 使用 contain 让整张图完整显示，不裁剪 */
-            object-fit: contain;
+            /* 小头像铺满显示 */
+            object-fit: cover; 
+            object-position: center 20%;
             transition: transform 0.3s ease, filter 0.3s ease;
-            /* 去掉扭曲颜色的滤镜，只保留非常轻微的灰度，保证清晰度 */
-            filter: grayscale(20%) brightness(1.05);
+            filter: grayscale(30%) brightness(0.9);
         }
 
         .strategy-card:hover .strategy-img-container img {
-            transform: scale(1.05);
-            /* 鼠标悬浮时彻底恢复原色 */
+            transform: scale(1.1);
             filter: grayscale(0%) brightness(1.1);
         }
 
@@ -247,25 +248,28 @@
             align-items: center;
             justify-content: center;
             color: rgba(126, 181, 152, 0.3);
-            font-size: 0.9rem;
+            font-size: 0.6rem;
             font-weight: 700;
-            letter-spacing: 1px;
-            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(126, 181, 152, 0.05) 10px, rgba(126, 181, 152, 0.05) 20px);
+            text-align: center;
+            background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(126, 181, 152, 0.05) 5px, rgba(126, 181, 152, 0.05) 10px);
         }
 
+        /* 右侧文字容器 */
         .strategy-name {
-            padding: 12px 16px;
-            color: #8dc7a4;
+            padding: 10px 14px;
+            color: #e2efe9; /* 亮白色，突出显示 */
             font-weight: 700;
             font-size: 1.05rem;
             letter-spacing: 1px;
-            text-align: center;
+            flex: 1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            background: linear-gradient(0deg, rgba(13,17,20,0.9) 0%, rgba(13,17,20,0.4) 100%);
+            /* 给文字加一点黑色的影子，防止在绿色背景上看不清 */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
         }
 
+        /* 空状态 */
         .empty-message {
             grid-column: 1 / -1;
             border: 1px dashed rgba(126, 181, 152, 0.3);
@@ -275,6 +279,10 @@
             padding: 40px;
             text-align: center;
             background: transparent;
+            box-shadow: none;
+        }
+        .empty-message::before {
+            display: none;
         }
 
         /* 复制按钮与底部 */
@@ -307,9 +315,7 @@
             .card { padding: 24px 20px; }
             h1 { font-size: 1.5rem; letter-spacing: 1px; }
             .field { flex: 1 1 100%; }
-            .strategies-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-            .strategy-img-container { height: 120px; }
-            .strategy-name { font-size: 0.95rem; padding: 10px 8px; }
+            .strategies-grid { grid-template-columns: 1fr; gap: 10px; }
         }
     </style>
 </head>
@@ -495,7 +501,7 @@
                     <div class="strategy-img-container">
                         <img src="${item.img}" alt="${item.name}" loading="lazy" 
                              onerror="if(!this.dataset.retried){ this.dataset.retried=true; this.src=encodeURI('${item.img}'); } else { this.style.display='none'; this.nextElementSibling.style.display='flex'; }">
-                        <div class="img-placeholder" style="display:none;">[ 图像数据缺失 ]</div>
+                        <div class="img-placeholder" style="display:none;">NO IMG</div>
                     </div>
                     <div class="strategy-name" title="${item.name}">${item.name}</div>
                 `;
